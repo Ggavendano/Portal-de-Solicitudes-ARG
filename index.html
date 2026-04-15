@@ -3,1107 +3,989 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portal de Solicitudes | Compras Estratégicas</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Dashboard Compradores | Compras Estratégicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --blue-dark:   #0a1f44;
-    --blue-main:   #1a3a6b;
-    --blue-mid:    #2255a4;
-    --blue-light:  #4a7fd4;
-    --blue-pale:   #dce8f8;
-    --blue-glow:   rgba(34,85,164,0.12);
-    --gray-dark:   #4b5563;
-    --gray-mid:    #9ca3af;
-    --gray-light:  #d1dae6;
-    --gray-bg:     #f3f7fc;
-    --white:       #ffffff;
-    --error:       #dc2626;
-    --shadow:      0 4px 24px rgba(10,31,68,0.10);
-    --shadow-lg:   0 16px 56px rgba(10,31,68,0.18);
+    --blue-900: #0a1628;
+    --blue-800: #0f2043;
+    --blue-700: #163260;
+    --blue-600: #1d4080;
+    --blue-500: #1e5ca8;
+    --blue-400: #2d74cc;
+    --blue-300: #5b9ee8;
+    --blue-200: #bfdbfe;
+    --blue-100: #dbeafe;
+    --blue-50:  #eff6ff;
+    --gray-700: #374151;
+    --gray-600: #4b5563;
+    --gray-500: #6b7280;
+    --gray-400: #9ca3af;
+    --gray-300: #d1d5db;
+    --gray-200: #e5e7eb;
+    --gray-100: #f3f4f6;
+    --gray-50:  #f9fafb;
+    --white:    #ffffff;
+    --green:    #15803d;
+    --green-bg: #f0fdf4;
+    --green-bd: #bbf7d0;
+    --sidebar-w: 252px;
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
+  * { margin:0; padding:0; box-sizing:border-box; }
   body {
-    font-family: 'Inter', sans-serif;
-    background: var(--blue-dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    background: var(--gray-100);
+    color: var(--blue-900);
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
-    color: var(--blue-dark);
-    overflow-x: hidden;
-    position: relative;
   }
 
-  body::before {
-    content: '';
+  /* ── TITLE BANNER — top of everything ── */
+  .dash-title-banner {
+    background: linear-gradient(135deg, var(--blue-800), var(--blue-600));
+    color: var(--white); padding: 11px 28px;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--blue-700);
+    display: flex; align-items: center; gap: 10px;
+    position: fixed; top:0; left:0; right:0; z-index: 300;
+    height: 42px;
+  }
+
+  /* ── LAYOUT WRAPPER below banner ── */
+  .layout-wrap {
+    display: flex;
+    flex: 1;
+    margin-top: 42px; /* height of banner */
+    min-height: calc(100vh - 42px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--blue-900);
+    min-height: 100%;
     position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 15% 25%, rgba(34,85,164,0.18) 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 75%, rgba(26,58,107,0.6) 0%, transparent 55%),
-      linear-gradient(160deg, #0a1f44 0%, #122d5e 100%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* ── Header ── */
-  header {
-    position: relative;
-    z-index: 10;
-    padding: 0 40px;
-    height: 68px;
+    top: 42px; left:0; bottom:0;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(10,31,68,0.85);
-    backdrop-filter: blur(14px);
+    flex-direction: column;
+    z-index: 100;
+  }
+  .sb-logo {
+    padding: 20px 20px 18px;
     border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-
-  .header-logo img {
-    height: 36px;
-    display: block;
-  }
-
-  .header-right {
     display: flex;
     align-items: center;
     gap: 12px;
   }
-
-  .header-badge {
-    background: rgba(74,127,212,0.2);
-    border: 1px solid rgba(74,127,212,0.4);
-    border-radius: 20px;
-    padding: 5px 14px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #7eaaee;
+  .sb-logo img { height: 32px; width: auto; }
+  .sb-logo-text { display: flex; flex-direction: column; }
+  .sb-logo-text .st { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-300); }
+  .sb-logo-text .sd { font-size: 0.65rem; color: rgba(255,255,255,0.35); margin-top: 1px; letter-spacing: 0.04em; }
+  .sb-nav { flex: 1; padding: 16px 10px; }
+  .sb-section { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.28); padding: 0 10px; margin: 16px 0 6px; }
+  .sb-item {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 10px; border-radius: 8px;
+    font-size: 0.84rem; font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer; transition: all 0.18s; margin-bottom: 1px;
   }
+  .sb-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); }
+  .sb-item.active { background: var(--blue-600); color: var(--white); font-weight: 600; }
+  .sb-item .ic { font-size: 0.95rem; width: 18px; text-align: center; }
+  .sb-foot { padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.7rem; color: rgba(255,255,255,0.2); }
 
-  /* ── Main ── */
-  .main {
-    position: relative;
-    z-index: 5;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 44px 20px 80px;
-  }
+  /* ── CONTENT ── */
+  .content { margin-left: var(--sidebar-w); flex:1; display:flex; flex-direction:column; }
 
-  /* ── Step indicator ── */
-  .step-indicator {
-    display: flex;
-    gap: 0;
-    margin-bottom: 32px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 14px;
-    padding: 5px;
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-
-  .step {
-    flex: 1;
-    text-align: center;
-    padding: 9px 6px;
-    border-radius: 10px;
-    transition: all 0.3s;
-  }
-
-  .step.active {
-    background: rgba(34,85,164,0.35);
-    border: 1px solid rgba(74,127,212,0.4);
-  }
-
-  .step-num {
-    display: block;
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-  }
-
-  .step.active .step-num { color: var(--blue-light); }
-
-  .step-label {
-    display: block;
-    font-size: 0.76rem;
-    font-weight: 500;
-    color: rgba(255,255,255,0.25);
-    margin-top: 2px;
-  }
-
-  .step.active .step-label { color: rgba(255,255,255,0.88); }
-
-  /* ── Progress ── */
-  .progress-wrap {
-    height: 3px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 3px;
-    margin-bottom: 28px;
-    overflow: hidden;
-  }
-
-  .progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
-    border-radius: 3px;
-    transition: width 0.5s ease;
-  }
-
-  /* ── Card ── */
-  .card {
+  .topbar {
     background: var(--white);
-    border-radius: 20px;
-    padding: 44px;
-    box-shadow: var(--shadow-lg);
-    animation: fadeUp 0.45s ease;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 28px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top:42px; z-index: 50;
+    box-shadow: 0 1px 8px rgba(10,22,40,0.06);
   }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
+  .topbar-left { display:flex; align-items:center; gap:12px; }
+  .tb-title { font-size: 0.98rem; font-weight: 700; color: var(--blue-900); }
+  .tb-right { display:flex; align-items:center; gap:10px; }
+  .search-inp {
+    padding: 7px 14px; border: 1.5px solid var(--gray-200); border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 0.82rem; color: var(--blue-900);
+    outline: none; width: 200px; transition: all 0.18s;
   }
-
-  .card-tag {
-    display: inline-block;
-    background: var(--blue-pale);
-    color: var(--blue-main);
-    border-radius: 20px;
-    padding: 4px 14px;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
+  .search-inp:focus { border-color: var(--blue-400); }
+  .btn-refresh {
+    padding: 7px 16px; background: var(--blue-500); color: var(--white);
+    border: none; border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all 0.18s;
   }
+  .btn-refresh:hover { background: var(--blue-600); }
 
-  .card-title {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--blue-dark);
-    line-height: 1.25;
-    margin-bottom: 8px;
+  /* ── PAGES ── */
+  .page { display:none; padding: 28px; }
+  .page.active { display:block; }
+  .page-title { font-size: 1.45rem; font-weight: 800; color: var(--blue-900); margin-bottom: 4px; }
+  .page-sub { font-size: 0.83rem; color: var(--gray-500); margin-bottom: 24px; }
+
+  /* ── KPI GRID ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px,1fr)); gap: 14px; margin-bottom: 22px; }
+  .kpi-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 14px; padding: 18px 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+    transition: box-shadow 0.2s;
   }
-
-  .card-desc {
-    font-size: 0.875rem;
-    color: var(--gray-mid);
-    line-height: 1.6;
+  .kpi-card:hover { box-shadow: 0 4px 20px rgba(10,22,40,0.1); }
+  .kpi-icon {
+    width: 38px; height: 38px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
   }
+  .ic-blue { background: var(--blue-50); }
+  .ic-slate { background: #f1f5f9; }
+  .ic-green { background: var(--green-bg); }
+  .ic-amber { background: #fffbeb; }
+  .ic-red   { background: #fef2f2; }
+  .kpi-num { font-size: 1.7rem; font-weight: 800; color: var(--blue-900); line-height: 1; margin-bottom: 3px; }
+  .kpi-lbl { font-size: 0.73rem; font-weight: 500; color: var(--gray-500); line-height: 1.35; }
 
-  .card-header { margin-bottom: 32px; }
-
-  /* ── Type selector ── */
-  .type-selector {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+  /* ── CHARTS ── */
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+  .chart-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 14px; padding: 20px 22px;
   }
+  .chart-head { font-size: 0.82rem; font-weight: 700; color: var(--blue-900); margin-bottom: 16px; }
+  .bar-list { display:flex; flex-direction:column; gap:9px; }
+  .bar-row { display:flex; align-items:center; gap:9px; }
+  .bar-lbl { font-size: 0.7rem; color: var(--gray-600); width: 120px; text-align:right; flex-shrink:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bar-track { flex:1; background: var(--gray-100); border-radius:4px; height:9px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:4px; background: var(--blue-400); transition: width 0.6s ease; }
+  .bar-val { font-size: 0.7rem; font-weight: 700; color: var(--blue-900); width: 20px; }
+  .empty-chart { font-size: 0.78rem; color: var(--gray-400); text-align:center; padding: 20px 0; }
+  .donut-wrap { display:flex; align-items:center; gap:18px; }
+  .donut-svg { width:90px; height:90px; flex-shrink:0; }
+  .legend-item { display:flex; align-items:center; gap:7px; margin-bottom:7px; font-size:0.75rem; color:var(--blue-900); }
+  .leg-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
 
-  .type-option { position: relative; cursor: pointer; }
-
-  .type-option input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
+  .comp-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--gray-100);
   }
-
-  .type-card {
-    border: 2px solid var(--gray-light);
-    border-radius: 14px;
-    padding: 26px 18px;
-    text-align: center;
-    transition: all 0.22s ease;
-    background: var(--gray-bg);
+  .comp-row:last-child { border-bottom: none; }
+  .comp-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--blue-500); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
   }
+  .comp-info { flex:1; }
+  .comp-name { font-size: 0.82rem; font-weight: 600; color: var(--blue-900); }
+  .comp-role { font-size: 0.7rem; color: var(--gray-400); }
+  .comp-count { text-align: right; }
+  .comp-count .cn { font-size: 1.1rem; font-weight: 800; color: var(--blue-500); }
+  .comp-count .cl { font-size: 0.65rem; color: var(--gray-400); display: block; }
 
-  .type-option input:checked ~ .type-card {
-    border-color: var(--blue-mid);
-    background: var(--blue-pale);
-    box-shadow: 0 0 0 4px rgba(34,85,164,0.10);
-  }
-
-  .type-card:hover {
-    border-color: var(--blue-light);
-    background: rgba(74,127,212,0.07);
-  }
-
-  .type-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
-
-  .type-name {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--blue-dark);
-    display: block;
-    margin-bottom: 5px;
-  }
-
-  .type-desc {
-    font-size: 0.76rem;
-    color: var(--gray-mid);
-    line-height: 1.4;
-  }
-
-  /* ── Form elements ── */
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-bottom: 18px;
-  }
-
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
-  .form-group.full { grid-column: 1 / -1; }
-
-  label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--blue-dark);
-    letter-spacing: 0.01em;
-  }
-
-  .req { color: var(--error); margin-left: 2px; }
-  .opt { font-weight: 400; color: var(--gray-mid); font-size: 0.73rem; margin-left: 3px; }
-
-  input[type="text"],
-  input[type="email"],
-  input[type="number"],
-  input[type="date"],
-  select,
-  textarea {
-    width: 100%;
-    padding: 11px 14px;
-    border: 1.5px solid var(--gray-light);
-    border-radius: 10px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.875rem;
-    color: var(--blue-dark);
-    background: var(--white);
-    transition: all 0.2s;
-    outline: none;
+  /* ── TABLE ── */
+  .table-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; overflow:hidden; }
+  .table-top { padding: 16px 20px; border-bottom: 1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
+  .table-top h3 { font-size: 0.9rem; font-weight: 700; color: var(--blue-900); }
+  .total-lbl { font-size: 0.75rem; color: var(--gray-400); }
+  .filter-row { padding: 12px 20px; border-bottom: 1px solid var(--gray-200); display:flex; gap:8px; flex-wrap:wrap; }
+  .fsel {
+    padding: 6px 12px; border: 1.5px solid var(--gray-200); border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 0.78rem; color: var(--blue-900);
+    background: var(--white); cursor: pointer; outline: none;
     appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px;
   }
-
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--blue-mid);
-    box-shadow: 0 0 0 3px rgba(34,85,164,0.12);
+  .fsel:focus { border-color: var(--blue-400); }
+  .tbl-wrap { overflow-x: auto; }
+  table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+  th {
+    text-align:left; padding: 10px 14px;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform:uppercase;
+    color: var(--gray-500); background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200); white-space:nowrap;
   }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--gray-100); color: var(--blue-900); vertical-align:middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--blue-50); }
+  .corr-cell { font-family:'Courier New',monospace; font-weight:700; font-size:0.78rem; color:var(--blue-500); }
 
-  input.error-field, select.error-field, textarea.error-field {
-    border-color: var(--error);
-    box-shadow: 0 0 0 3px rgba(220,38,38,0.10);
+  /* Status badges */
+  .sb {
+    display:inline-flex; align-items:center;
+    padding: 3px 9px; border-radius:20px;
+    font-size: 0.68rem; font-weight: 700; white-space:nowrap; letter-spacing:0.01em;
   }
+  .sb-Pendiente              { background:#fffbeb; color:#92400e; }
+  .sb-En-licitación          { background:#eef2ff; color:#3730a3; }
+  .sb-En-producción          { background:#ecfeff; color:#0e7490; }
+  .sb-En-proceso-de-entrega  { background:#f5f3ff; color:#6d28d9; }
+  .sb-Finalizado             { background:var(--green-bg); color:var(--green); }
+  .sb-Cerrado                { background:var(--gray-100); color:var(--gray-600); }
+  .sb-Cancelado              { background:#fef2f2; color:#b91c1c; }
 
-  textarea { resize: vertical; min-height: 96px; }
+  .tipo-s { background:var(--blue-50); color:var(--blue-600); font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:6px; }
+  .tipo-b { background:#eef2ff; color:#3730a3; font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:6px; }
 
-  select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 13px center;
-    padding-right: 36px;
-    cursor: pointer;
+  .st-sel {
+    padding: 5px 9px; border: 1.5px solid var(--gray-200); border-radius: 7px;
+    font-family: 'Outfit', sans-serif; font-size: 0.75rem; color: var(--blue-900);
+    background: var(--white); cursor: pointer; outline: none; margin-bottom:4px; display:block; width:100%;
   }
-
-  .error-msg { font-size: 0.72rem; color: var(--error); display: none; margin-top: 1px; }
-
-  /* ── File upload ── */
-  .file-upload-area {
-    border: 2px dashed var(--gray-light);
-    border-radius: 10px;
-    padding: 18px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    background: var(--gray-bg);
-    position: relative;
+  .st-sel:focus { border-color: var(--blue-400); }
+  .btn-save {
+    padding: 4px 11px; background: var(--blue-500); color: var(--white);
+    border: none; border-radius: 7px;
+    font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 600;
+    cursor: pointer; transition: all 0.18s; white-space:nowrap;
   }
-
-  .file-upload-area:hover {
-    border-color: var(--blue-mid);
-    background: var(--blue-pale);
+  .btn-save:hover { background: var(--blue-600); }
+  .btn-view {
+    padding: 4px 11px; background: var(--blue-900); color: var(--white);
+    border: none; border-radius: 7px;
+    font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 600;
+    cursor: pointer; transition: all 0.18s;
   }
+  .btn-view:hover { background: var(--blue-800); }
 
-  .file-upload-area input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
+  .ant-pill { display:inline-block; padding:2px 8px; border-radius:20px; font-size:0.68rem; font-weight:700; }
+  .ant-low  { background:var(--green-bg); color:var(--green); }
+  .ant-mid  { background:#fffbeb; color:#92400e; }
+  .ant-high { background:#fef2f2; color:#b91c1c; }
+
+  .empty-state { text-align:center; padding:50px 20px; color:var(--gray-400); }
+  .empty-state .ei { font-size:2.2rem; display:block; margin-bottom:10px; opacity:0.5; }
+  .empty-state p { font-size:0.85rem; }
+
+  /* Modal */
+  .modal-bg {
+    position:fixed; inset:0;
+    background:rgba(10,22,40,0.55); backdrop-filter:blur(4px);
+    z-index:200; display:flex; align-items:center; justify-content:center; padding:20px;
+    opacity:0; pointer-events:none; transition:opacity 0.28s;
   }
-
-  .file-upload-icon { font-size: 1.4rem; display: block; margin-bottom: 4px; }
-  .file-upload-text { font-size: 0.8rem; color: var(--gray-mid); }
-  .file-upload-text strong { color: var(--blue-mid); }
-  .file-name { font-size: 0.76rem; color: var(--blue-dark); margin-top: 5px; display: none; font-weight: 500; }
-
-  /* ── Section divider ── */
-  .section-divider {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 24px 0 18px;
+  .modal-bg.open { opacity:1; pointer-events:all; }
+  .modal {
+    background:var(--white); border-radius:18px; padding:32px;
+    max-width:520px; width:100%; max-height:82vh; overflow-y:auto;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+    transform:scale(0.96); transition:transform 0.28s;
   }
-
-  .sdl { flex: 1; height: 1px; background: var(--gray-light); }
-  .sdlabel {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
+  .modal-bg.open .modal { transform:scale(1); }
+  .modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+  .modal-title { font-size:1.1rem; font-weight:700; color:var(--blue-900); }
+  .modal-close {
+    background:var(--gray-100); border:none; border-radius:7px;
+    padding:5px 10px; cursor:pointer; font-size:0.95rem; color:var(--gray-500); transition:all 0.18s;
   }
+  .modal-close:hover { background:var(--gray-200); }
+  .dr { display:flex; gap:8px; margin-bottom:11px; align-items:flex-start; }
+  .dr-lbl { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--gray-400); min-width:120px; padding-top:1px; }
+  .dr-val { font-size:0.82rem; color:var(--blue-900); flex:1; line-height:1.5; }
+  .dr-div { height:1px; background:var(--gray-200); margin:14px 0; }
 
-  /* ── Correlativo badge ── */
-  .correlativo-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--gray-bg);
-    border: 1px solid var(--gray-light);
-    border-radius: 10px;
-    padding: 8px 16px;
-    margin-bottom: 20px;
+  /* Toast */
+  .toast {
+    position:fixed; bottom:24px; right:24px;
+    background:var(--blue-900); color:var(--white);
+    padding:12px 20px; border-radius:12px;
+    font-size:0.82rem; font-weight:500;
+    box-shadow:0 10px 32px rgba(0,0,0,0.22);
+    border-left:4px solid var(--blue-400);
+    display:flex; align-items:center; gap:9px;
+    transform:translateY(80px); opacity:0;
+    transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    z-index:1000;
   }
+  .toast.show { transform:translateY(0); opacity:1; }
 
-  .correlativo-badge .clabel {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-  }
-
-  .correlativo-badge .cvalue {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--blue-main);
-    font-family: 'Courier New', monospace;
-    letter-spacing: 0.05em;
-  }
-
-  /* ── Comprador badge ── */
-  .comprador-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--blue-pale);
-    border: 1px solid rgba(34,85,164,0.2);
-    border-radius: 10px;
-    padding: 8px 16px;
-    margin-bottom: 20px;
-    margin-left: 10px;
-  }
-
-  .comprador-badge .clabel {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--blue-mid);
-  }
-
-  .comprador-badge .cvalue {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--blue-dark);
-  }
-
-  /* ── Buttons ── */
-  .btn-row {
-    display: flex;
-    gap: 12px;
-    margin-top: 32px;
-    align-items: center;
-  }
-
-  .btn-primary {
-    flex: 1;
-    padding: 14px 24px;
-    background: linear-gradient(135deg, var(--blue-main), var(--blue-mid));
-    border: none;
-    border-radius: 12px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--white);
-    cursor: pointer;
-    transition: all 0.22s;
-    letter-spacing: 0.02em;
-    box-shadow: 0 4px 18px rgba(34,85,164,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(34,85,164,0.4);
-  }
-
-  .btn-primary:active { transform: translateY(0); }
-
-  .btn-secondary {
-    padding: 14px 20px;
-    background: transparent;
-    border: 1.5px solid var(--gray-light);
-    border-radius: 12px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.86rem;
-    font-weight: 500;
-    color: var(--gray-dark);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--blue-light);
-    color: var(--blue-dark);
-    background: var(--gray-bg);
-  }
-
-  /* ── Success ── */
-  .success-screen { text-align: center; padding: 16px 0; }
-
-  .success-icon {
-    width: 76px; height: 76px;
-    background: linear-gradient(135deg, var(--blue-main), var(--blue-light));
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    margin: 0 auto 24px;
-    box-shadow: 0 10px 32px rgba(34,85,164,0.3);
-    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
-  }
-
-  @keyframes popIn {
-    from { transform: scale(0); opacity: 0; }
-    to   { transform: scale(1); opacity: 1; }
-  }
-
-  .success-title {
-    font-size: 1.7rem;
-    font-weight: 700;
-    color: var(--blue-dark);
-    margin-bottom: 10px;
-  }
-
-  .success-desc {
-    font-size: 0.875rem;
-    color: var(--gray-mid);
-    line-height: 1.65;
-    max-width: 420px;
-    margin: 0 auto 22px;
-  }
-
-  .success-correlativo {
-    background: var(--gray-bg);
-    border: 1px solid var(--gray-light);
-    border-radius: 12px;
-    padding: 16px 22px;
-    margin: 0 auto 22px;
-    max-width: 340px;
-  }
-
-  .success-correlativo .sc-label {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .success-correlativo .sc-value {
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--blue-dark);
-    font-family: 'Courier New', monospace;
-    letter-spacing: 0.08em;
-  }
-
-  .success-email-note {
-    font-size: 0.8rem;
-    color: var(--gray-dark);
-    padding: 10px 18px;
-    background: var(--blue-pale);
-    border-radius: 9px;
-    border: 1px solid rgba(34,85,164,0.18);
-    margin: 0 auto 24px;
-    max-width: 420px;
-  }
-
-  .btn-new {
-    padding: 12px 30px;
-    background: var(--blue-dark);
-    color: var(--white);
-    border: none;
-    border-radius: 10px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-new:hover { background: var(--blue-main); transform: translateY(-1px); }
-
-  .hidden { display: none !important; }
-
-  @media (max-width: 600px) {
-    .card { padding: 24px 18px; }
-    .form-grid { grid-template-columns: 1fr; }
-    .type-selector { grid-template-columns: 1fr; }
-    header { padding: 0 16px; }
-    .main { padding: 24px 12px 60px; }
-  }
+  /* CSAT */
+  .csat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:22px; }
+  .csat-card { background:var(--white); border:1px solid var(--gray-200); border-radius:14px; padding:20px; text-align:center; }
+  .csat-score { font-size:2.4rem; font-weight:800; color:var(--blue-500); }
+  .csat-lbl { font-size:0.75rem; color:var(--gray-500); margin-top:4px; }
+  .csat-bar-wrap { background:var(--gray-100); border-radius:6px; height:10px; margin:8px 0 4px; overflow:hidden; }
+  .csat-bar-fill { height:100%; border-radius:6px; background:linear-gradient(90deg,var(--blue-400),var(--blue-300)); transition:width 0.6s; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-logo" style="display:flex;align-items:center;gap:14px;">
-    <img src="data:image/png;base64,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" alt="Farmatodo">
-    <span style="font-size:0.9rem;font-weight:700;color:#ffffff;letter-spacing:0.02em;white-space:nowrap;">Compras Estratégicas <span style="opacity:0.45;font-weight:400;">|</span> Portal de Solicitudes</span>
+<!-- TITLE BANNER — fixed at very top -->
+<div class="dash-title-banner">
+  📊 Dashboard de Compradores — Compras Estratégicas
+</div>
+
+<div class="layout-wrap">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <img src="data:image/png;base64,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" alt="Farmatodo" style="height:32px;width:auto;">
   </div>
-
-</header>
-
-<div class="main">
-
-  <div class="step-indicator" id="stepIndicator">
-    <div class="step active" id="step1ind">
-      <span class="step-num">Paso 1</span>
-      <span class="step-label">Tipo de requerimiento</span>
+  <nav class="sb-nav">
+    <div class="sb-section">Módulos</div>
+    <div class="sb-item active" id="nav-dashboard" onclick="showPage('dashboard',this)">
+      <span class="ic">📊</span> Dashboard
     </div>
-    <div class="step" id="step2ind">
-      <span class="step-num">Paso 2</span>
-      <span class="step-label">Detalles del pedido</span>
+    <div class="sb-item" id="nav-solicitudes" onclick="showPage('solicitudes',this)">
+      <span class="ic">📋</span> Solicitudes
     </div>
-    <div class="step" id="step3ind">
-      <span class="step-num">Paso 3</span>
-      <span class="step-label">Confirmación</span>
+    <div class="sb-section">Análisis</div>
+    <div class="sb-item" id="nav-csat" onclick="showPage('csat',this)">
+      <span class="ic">⭐</span> CSAT
     </div>
-  </div>
+  </nav>
+  <div class="sb-foot">Farmatodo © 2025</div>
+</aside>
 
-  <div class="progress-wrap">
-    <div class="progress-bar" id="progressBar" style="width:33%"></div>
-  </div>
-
-  <!-- PASO 1 -->
-  <div class="card" id="panelStep1">
-    <div class="card-header">
-      <span class="card-tag">Inicio</span>
-      <h1 class="card-title">¿Cuál es su tipo de requerimiento?</h1>
-      <p class="card-desc">Seleccione la categoría que mejor describe su solicitud para continuar con el proceso.</p>
+<!-- CONTENT -->
+<main class="content">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="tb-title" id="tbTitle">Dashboard</span>
     </div>
-    <div class="type-selector">
-      <label class="type-option">
-        <input type="radio" name="tipoReq" value="suministros">
-        <div class="type-card">
-          <span class="type-icon">📦</span>
-          <span class="type-name">Suministros</span>
-          <span class="type-desc">Insumos, materiales de oficina, limpieza, cafetería y consumibles.</span>
-        </div>
-      </label>
-      <label class="type-option">
-        <input type="radio" name="tipoReq" value="bienes">
-        <div class="type-card">
-          <span class="type-icon">⚙️</span>
-          <span class="type-name">Compra de Bienes y Servicios</span>
-          <span class="type-desc">Tecnología, seguridad, bienestar y servicios especializados.</span>
-        </div>
-      </label>
-    </div>
-    <div class="btn-row">
-      <button class="btn-primary" onclick="goStep2()">Continuar →</button>
+    <div class="tb-right">
+      <input class="search-inp" type="text" id="searchInp" placeholder="🔍 Buscar solicitud..." oninput="filterTable()">
+      <button class="btn-refresh" onclick="reloadData()">↻ Actualizar</button>
     </div>
   </div>
 
-  <!-- PASO 2 -->
-  <div class="card hidden" id="panelStep2">
-    <div class="card-header">
-      <span class="card-tag" id="formTag">Suministros</span>
-      <h2 class="card-title" id="formTitle">Detalles del requerimiento</h2>
-      <p class="card-desc">Complete todos los campos obligatorios para registrar su solicitud.</p>
-    </div>
-
-    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0;">
-      <div class="correlativo-badge">
-        <span class="clabel">N° Solicitud</span>
-        <span class="cvalue" id="correlativoDisplay">—</span>
+  <!-- DASHBOARD -->
+  <div class="page active" id="pageDashboard">
+    <h1 class="page-title">Dashboard General</h1>
+    <p class="page-sub">Indicadores en tiempo real de todos los requerimientos.</p>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-head">📈 Solicitudes por Área</div>
+        <div class="bar-list" id="chartArea"></div>
       </div>
-      <div class="comprador-badge" id="compradorBadge">
-        <span class="clabel">👤 Comprador asignado</span>
-        <span class="cvalue" id="compradorDisplay">—</span>
-      </div>
-    </div>
-
-    <div class="section-divider">
-      <div class="sdl"></div><span class="sdlabel">Datos del solicitante</span><div class="sdl"></div>
-    </div>
-
-    <div class="form-grid">
-      <div class="form-group">
-        <label for="area">Área <span class="req">*</span></label>
-        <select id="area" onchange="onAreaChange()">
-          <option value="">Seleccione un área...</option>
-          <option>RRHH</option>
-          <option>Operaciones</option>
-          <option>Tecnología</option>
-          <option>Finanzas</option>
-          <option>Protección Integral</option>
-          <option>Auditoria</option>
-          <option>Mercadeo</option>
-          <option>Comercial</option>
-          <option>Cadena de Suministros</option>
-        </select>
-        <span class="error-msg" id="err-area">Este campo es requerido.</span>
-      </div>
-      <div class="form-group">
-        <label for="tienda">Unidad <span class="req">*</span></label>
-        <select id="tienda">
-          <option value="">Seleccione una unidad...</option>
-          <option>Oficina Corporativa</option>
-          <option>Olleros</option>
-          <option>Botanico</option>
-          <option>Las Heras</option>
-          <option>Villa Devoto</option>
-          <option>Parque Chacabuco</option>
-          <option>Cecilia Soria</option>
-          <option>Km 47,5</option>
-          <option>Quinta 46</option>
-          <option>Mark</option>
-          <option>Iglesias</option>
-          <option>Colectora</option>
-          <option>Alesel</option>
-          <option>Ma Tech - Salguero</option>
-          <option>Ma Tech - Devoto</option>
-          <option>Ma Tech - Las Heras</option>
-          <option>Lupo</option>
-          <option>Farmacia Ferrari</option>
-          <option>Farmacia Ferrari- Drogueria</option>
-          <option>Patricios</option>
-          <option>Rivadavia</option>
-          <option>Nobleza</option>
-          <option>Sanfar</option>
-          <option>Farmacia Scalabrini</option>
-          <option>Farmacia Scalabrini-Droguería</option>
-          <option>Perdriel</option>
-          <option>Barcelona</option>
-          <option>San Martin Center</option>
-          <option>Juncal</option>
-          <option>Olivos</option>
-          <option>Caballito</option>
-          <option>San Isidro</option>
-          <option>Vasallo Villa Del Parque</option>
-          <option>Farmacia Walker</option>
-        </select>
-        <span class="error-msg" id="err-tienda">Seleccione una unidad.</span>
-      </div>
-      <div class="form-group">
-        <label for="correo">Correo del solicitante <span class="req">*</span></label>
-        <input type="email" id="correo" placeholder="usuario@farmatodo.com">
-        <span class="error-msg" id="err-correo">Ingrese un correo válido (@farmatodo.com).</span>
-      </div>
-      <div class="form-group">
-        <label for="nombre">Nombre del solicitante <span class="req">*</span></label>
-        <input type="text" id="nombre" placeholder="Nombre completo">
-        <span class="error-msg" id="err-nombre">Este campo es requerido.</span>
-      </div>
-    </div>
-
-    <div class="section-divider">
-      <div class="sdl"></div><span class="sdlabel">Detalles del requerimiento</span><div class="sdl"></div>
-    </div>
-
-    <div class="form-grid">
-      <div class="form-group">
-        <label for="categoria">Categoría <span class="req">*</span></label>
-        <select id="categoria">
-          <option value="">Seleccione una categoría...</option>
-        </select>
-        <span class="error-msg" id="err-categoria">Seleccione una categoría.</span>
-      </div>
-      <div class="form-group">
-        <label for="cantidad">Cantidad <span class="req">*</span></label>
-        <input type="number" id="cantidad" placeholder="0" min="1">
-        <span class="error-msg" id="err-cantidad">Ingrese una cantidad válida.</span>
-      </div>
-      <div class="form-group">
-        <label for="unidadMedida">Unidad de medida <span class="req">*</span></label>
-        <select id="unidadMedida">
-          <option value="">Seleccione una unidad de medida...</option>
-          <option>Unidad (UND)</option>
-          <option>Caja</option>
-          <option>Paquete</option>
-          <option>Resma</option>
-          <option>Rollo</option>
-          <option>Litro (L)</option>
-          <option>Mililitro (ML)</option>
-          <option>Kilogramo (KG)</option>
-          <option>Gramo (G)</option>
-          <option>Metro (M)</option>
-          <option>Metro cuadrado (M²)</option>
-          <option>Par</option>
-          <option>Juego / Set</option>
-          <option>Servicio</option>
-        </select>
-        <span class="error-msg" id="err-unidadMedida">Seleccione una unidad de medida.</span>
-      </div>
-      <div class="form-group">
-        <label for="fechaRequerida">Fecha requerida <span class="req">*</span></label>
-        <input type="date" id="fechaRequerida" onchange="validateFechaRequerida()">
-        <span class="error-msg" id="err-fechaRequerida">La fecha debe ser al menos 5 días desde hoy.</span>
-      </div>
-      <div class="form-group full">
-        <label for="descripcion">Descripción del requerimiento <span class="req">*</span></label>
-        <textarea id="descripcion" placeholder="Describa detalladamente su requerimiento..."></textarea>
-        <span class="error-msg" id="err-descripcion">La descripción es requerida.</span>
-      </div>
-    </div>
-
-    <div class="section-divider">
-      <div class="sdl"></div><span class="sdlabel">Documentos adjuntos</span><div class="sdl"></div>
-    </div>
-
-    <div class="form-grid">
-      <div class="form-group full">
-        <label for="driveLink">Link de Drive <span class="opt">(Opcional)</span></label>
-        <input type="text" id="driveLink" placeholder="https://drive.google.com/...">
-      </div>
-      <div class="form-group full">
-        <label>Distribución por tienda <span class="opt">(Opcional)</span></label>
-        <div class="file-upload-area">
-          <input type="file" id="fileDistribucion" accept=".ai,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.zip,.rar,.csv,.txt,application/pdf,application/postscript,application/illustrator,image/vnd.adobe.photoshop" onchange="showFileName(this,'nameDistribucion')">
-          <span class="file-upload-icon">📊</span>
-          <div class="file-upload-text"><strong>Haga clic</strong> o arrastre su archivo aquí</div>
-          <div class="file-name" id="nameDistribucion"></div>
+      <div class="chart-card">
+        <div class="chart-head">🔵 Distribución por Estatus</div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 100 100" id="donutSVG"></svg>
+          <div id="donutLegend"></div>
         </div>
       </div>
-      <div class="form-group full">
-        <label>Anexo <span class="opt">(Opcional)</span></label>
-        <div class="file-upload-area">
-          <input type="file" id="fileAnexo" accept=".ai,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.zip,.rar,.csv,.txt,application/pdf,application/postscript,application/illustrator,image/vnd.adobe.photoshop" onchange="showFileName(this,'nameAnexo')">
-          <span class="file-upload-icon">📎</span>
-          <div class="file-upload-text"><strong>Haga clic</strong> o arrastre su archivo aquí</div>
-          <div class="file-name" id="nameAnexo"></div>
+      <div class="chart-card">
+        <div class="chart-head">📦 Por Tipo de Requerimiento</div>
+        <div class="bar-list" id="chartTipo"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">👤 Indicador por Comprador</div>
+        <div id="chartComprador"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLICITUDES -->
+  <div class="page" id="pageSolicitudes">
+    <h1 class="page-title">Gestión de Solicitudes</h1>
+    <p class="page-sub">Visualice, filtre y actualice el estatus de cada requerimiento.</p>
+    <div class="table-card">
+      <div class="table-top">
+        <h3>Todos los requerimientos</h3>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="total-lbl" id="totalLbl">0 solicitudes</span>
+          <button onclick="exportExcel()" style="padding:6px 14px;background:var(--green);color:var(--white);border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;">⬇ Exportar Excel</button>
+          <!-- CHANGE 3: Button now deletes both Finalizados AND Cancelados -->
+          <button onclick="promptDeleteFinalizadosCancelados()" style="padding:6px 14px;background:#b91c1c;color:var(--white);border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;">🗑 Borrar Finalizados / Cerrados</button>
         </div>
       </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn-secondary" onclick="goStep1()">← Volver</button>
-      <button class="btn-primary" onclick="submitForm()">
-        <span>📨</span> Enviar Solicitud
-      </button>
-    </div>
-  </div>
-
-  <!-- PASO 3 -->
-  <div class="card hidden" id="panelStep3">
-    <div class="success-screen">
-      <div class="success-icon">✅</div>
-      <h2 class="success-title">¡Solicitud enviada con éxito!</h2>
-      <p class="success-desc">Su requerimiento fue registrado correctamente y será procesado por el equipo de Compras Estratégicas.</p>
-      <div class="success-correlativo">
-        <span class="sc-label">Número de solicitud</span>
-        <span class="sc-value" id="successCorrelativo">—</span>
+      <div class="filter-row">
+        <select class="fsel" id="fTipo" onchange="filterTable()">
+          <option value="">Tipo: Todos</option>
+          <option>Suministros</option>
+          <option>Bienes y Servicios</option>
+        </select>
+        <select class="fsel" id="fEstatus" onchange="filterTable()">
+          <option value="">Estatus: Todos</option>
+          <option>Pendiente</option>
+          <option>En licitación</option>
+          <option>En producción</option>
+          <option>En proceso de entrega</option>
+          <option>Finalizado</option>
+          <option>Cerrado</option>
+        </select>
+        <select class="fsel" id="fArea" onchange="filterTable()">
+          <option value="">Área: Todas</option>
+          <option>RRHH</option><option>Operaciones</option><option>Tecnología</option>
+          <option>Finanzas</option><option>Protección Integral</option><option>Auditoria</option>
+          <option>Mercadeo</option><option>Comercial</option><option>Cadena de Suministros</option>
+        </select>
+        <select class="fsel" id="fComprador" onchange="filterTable()">
+          <option value="">Comprador: Todos</option>
+          <option>Belen Katzbauer</option>
+          <option>Genesis Avendaño</option>
+        </select>
+        <select class="fsel" id="fCompania" onchange="filterTable()">
+          <option value="">Compañía: Todas</option>
+        </select>
+        <input type="date" class="fsel" id="fFechaDesde" onchange="filterTable()" title="Desde" style="padding-right:8px;">
+        <input type="date" class="fsel" id="fFechaHasta" onchange="filterTable()" title="Hasta" style="padding-right:8px;">
       </div>
-      <p class="success-email-note">📧 Se ha enviado una confirmación a su correo electrónico con el resumen de su solicitud.</p>
-      <button class="btn-new" onclick="resetForm()">+ Nueva Solicitud</button>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>N° Solicitud</th>
+              <th>Fecha</th>
+              <th>Fecha Requerida</th>
+              <th>Solicitante</th>
+              <th>Área</th>
+              <th>Compañía</th>
+              <th>Unidad</th>
+              <th>Tipo</th>
+              <th>Categoría</th>
+              <th>Comprador</th>
+              <th>Estatus</th>
+              <th>Link Drive</th>
+              <th>Actualizar estatus</th>
+              <th>Ver</th>
+              <th>Adjuntos</th>
+            </tr>
+          </thead>
+          <tbody id="solicitudesBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
+  <!-- CSAT -->
+  <div class="page" id="pageCsat">
+    <h1 class="page-title">CSAT — Satisfacción del Cliente</h1>
+    <p class="page-sub">Resultados de encuestas enviadas al finalizar una solicitud.</p>
+    <div class="csat-grid" id="csatKpis"></div>
+    <div class="table-card">
+      <div class="table-top"><h3>Detalle de respuestas</h3><span class="total-lbl" id="csatTotalLbl">0 respuestas</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>N° Solicitud</th><th>Solicitante</th><th>Calidad</th><th>Tiempo</th><th>Atención</th><th>Promedio</th><th>Fecha</th></tr></thead>
+          <tbody id="csatBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+</div><!-- /layout-wrap -->
+
+<!-- MODAL DETALLE -->
+<div class="modal-bg" id="modalBg" onclick="closeModalBg(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Detalle de solicitud</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL DOCUMENTOS ADJUNTOS -->
+<div class="modal-bg" id="docModalBg" onclick="closeDocModalBg(event)">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header">
+      <span class="modal-title">📎 Documentos Adjuntos por Solicitud</span>
+      <button class="modal-close" onclick="closeDocModal()">✕</button>
+    </div>
+    <div id="docModalBody" style="max-height:65vh;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR COMPRADOR -->
+<div class="modal-bg" id="editCompModalBg" onclick="if(event.target===this)closeEditComp()">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <span class="modal-title">✏️ Editar Comprador</span>
+      <button class="modal-close" onclick="closeEditComp()">✕</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--gray-500);margin-bottom:14px;">Ingrese la clave de acceso para editar el comprador asignado.</p>
+    <input type="password" id="editCompKey" placeholder="Clave de acceso" style="width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:9px;font-family:'Outfit',sans-serif;font-size:0.88rem;outline:none;margin-bottom:12px;">
+    <select id="editCompSelect" style="width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:9px;font-family:'Outfit',sans-serif;font-size:0.88rem;outline:none;margin-bottom:14px;">
+      <option>Belen Katzbauer</option>
+      <option>Genesis Avendaño</option>
+    </select>
+    <button onclick="saveEditComp()" style="width:100%;padding:11px;background:var(--blue-500);color:var(--white);border:none;border-radius:9px;font-family:'Outfit',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;">Guardar</button>
+    <p id="editCompErr" style="color:#b91c1c;font-size:0.75rem;margin-top:8px;display:none;">Clave incorrecta.</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span>✅</span><span id="toastMsg">Actualizado correctamente.</span>
 </div>
 
 <script>
-  // ── Asignación de compradores ─────────────────────────────
-  function getComprador(area) {
-    if (!area) return '—';
-    return 'Belen Katzbauer';
-  }
+  let allData = [];
+  let editCompIdx = null;
 
-  // ── Categorías ────────────────────────────────────────────
-  var categoriasSuministros = [
-    'Insumos de papelería y oficina',
-    'Insumos de limpieza',
-    'Insumos de cafetería',
-    'Empaque y embalaje',
-    'Etiquetado',
-    'Consumible en punto de venta'
-  ];
+  const COMP_MAP_AREA = {
+    'RRHH': 'Belen Katzbauer', 'Operaciones': 'Belen Katzbauer',
+    'Tecnología': 'Belen Katzbauer', 'Finanzas': 'Belen Katzbauer',
+    'Protección Integral': 'Belen Katzbauer', 'Auditoria': 'Belen Katzbauer',
+    'Mercadeo': 'Belen Katzbauer', 'Comercial': 'Belen Katzbauer',
+    'Cadena de Suministros': 'Belen Katzbauer'
+  };
 
-  var categoriasBienes = ['Tecnología','Seguridad','Bienestar','Operatividad'];
+  const UNIDAD_COMPANIA = {
+    'Oficina Corporativa': '201',
+    'Olleros': '201', 'Botanico': '201', 'Las Heras': '201',
+    'Villa Devoto': '201', 'Paque Chacabuco': '201', 'Parque Chacabuco': '201',
+    'Cecilia Soria': '202', 'Km 47,5': '203', 'Quinta 46': '204',
+    'Mark': '205', 'Iglesias': '206', 'Colectora': '207', 'Alesel': '208',
+    'Ma Tech - Salguero': '209', 'Ma Tech - Devoto': '209', 'Ma Tech - Las Heras': '209',
+    'Lupo': '212', 'Farmacia Ferrari': '213', 'Farmacia Ferrari- Drogueria': '213',
+    'Patricios': '214', 'Rivadavia': '215', 'Nobleza': '216', 'Sanfar': '217',
+    'Farmacia Scalabrini': '218', 'Farmacia Scalabrini-Droguería': '218',
+    'Perdriel': '219', 'Barcelona': '220', 'San Martin Center': '221',
+    'Juncal': '222', 'Olivos': '224', 'Caballito': '226', 'San Isidro': '228',
+    'Vasallo Villa Del Parque': '230', 'Farmacia Walker': '232'
+  };
 
-  var tipoRequerimiento = '';
-  var currentCorrelativo = '';
-
-  // ── Correlativo ───────────────────────────────────────────
-  function generarCorrelativo() {
-    var now = new Date();
-    var dd = String(now.getDate()).padStart(2,'0');
-    var mm = String(now.getMonth()+1).padStart(2,'0');
-    var yy = String(now.getFullYear()).slice(-2);
-    var db = JSON.parse(localStorage.getItem('solicitudesDB') || '[]');
-    var n  = db.length + 1;
-    return dd + mm + yy + n;
-  }
-
-  // ── Navigation ────────────────────────────────────────────
-  function goStep2() {
-    var sel = document.querySelector('input[name="tipoReq"]:checked');
-    if (!sel) { alert('Por favor seleccione un tipo de requerimiento.'); return; }
-    tipoRequerimiento = sel.value;
-
-    document.getElementById('formTag').textContent   = tipoRequerimiento === 'suministros' ? 'Suministros' : 'Bienes y Servicios';
-    document.getElementById('formTitle').textContent = tipoRequerimiento === 'suministros'
-      ? 'Detalles del requerimiento de suministros'
-      : 'Detalles del requerimiento de bienes y servicios';
-
-    populateCategorias(tipoRequerimiento === 'suministros' ? categoriasSuministros : categoriasBienes);
-
-    currentCorrelativo = generarCorrelativo();
-    document.getElementById('correlativoDisplay').textContent = currentCorrelativo;
-    document.getElementById('compradorDisplay').textContent = '— (seleccione área)';
-
-    swap('panelStep1','panelStep2');
-    setMinFechaRequerida();
-    setStep(2);
-    document.getElementById('progressBar').style.width = '66%';
-    window.scrollTo(0,0);
-  }
-
-  function goStep1() {
-    swap('panelStep2','panelStep1');
-    setStep(1);
-    document.getElementById('progressBar').style.width = '33%';
-    window.scrollTo(0,0);
-  }
-
-  function setStep(n) {
-    [1,2,3].forEach(function(i) {
-      document.getElementById('step'+i+'ind').classList.toggle('active', i===n);
+  function loadData() {
+    let db = JSON.parse(localStorage.getItem('solicitudesDB') || '[]');
+    const now = new Date();
+    db = db.map(s => {
+      if (!s.comprador) s.comprador = COMP_MAP_AREA[s.area] || 'Genesis Avendaño';
+      s.antiguedad = Math.floor((now - new Date(s.fechaISO)) / 86400000);
+      if (!s.compania) s.compania = UNIDAD_COMPANIA[s.tienda] || '—';
+      return s;
     });
+    localStorage.setItem('solicitudesDB', JSON.stringify(db));
+    allData = db;
   }
 
-  function swap(hide, show) {
-    document.getElementById(hide).classList.add('hidden');
-    document.getElementById(show).classList.remove('hidden');
+  function reloadData() { loadData(); renderAll(); showToast('Datos actualizados.'); }
+
+  function showPage(name, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sb-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+    el.classList.add('active');
+    const titles = { dashboard:'Dashboard', solicitudes:'Solicitudes', csat:'CSAT' };
+    document.getElementById('tbTitle').textContent = titles[name] || name;
+    if (name === 'solicitudes') renderTable(allData);
+    if (name === 'csat') renderCsat();
   }
 
-  // ── Area change ───────────────────────────────────────────
-  function onAreaChange() {
-    var area = document.getElementById('area').value;
-    document.getElementById('compradorDisplay').textContent = area ? getComprador(area) : '— (seleccione área)';
+  function renderAll() {
+    renderKPIs();
+    renderCharts();
+    renderTable(allData);
+    renderCsat();
   }
 
-  // ── Categorías ────────────────────────────────────────────
-  function populateCategorias(lista) {
-    var sel = document.getElementById('categoria');
-    sel.innerHTML = '<option value="">Seleccione una categoría...</option>';
-    lista.forEach(function(c) {
-      var o = document.createElement('option');
-      o.value = c;
-      o.textContent = c;
-      sel.appendChild(o);
+  function renderKPIs() {
+    const t = allData.length;
+    const pend = allData.filter(s => s.estatus === 'Pendiente').length;
+    const proc = allData.filter(s => ['En licitación','En producción','En proceso de entrega'].includes(s.estatus)).length;
+    const fin  = allData.filter(s => ['Finalizado','Cerrado'].includes(s.estatus)).length;
+    const crit = allData.filter(s => s.antiguedad > 7 && !['Finalizado','Cerrado'].includes(s.estatus)).length;
+    document.getElementById('kpiGrid').innerHTML = [
+      { ic:'ic-blue', em:'📋', num:t,    lbl:'Total de solicitudes' },
+      { ic:'ic-amber', em:'⏳', num:pend, lbl:'Pendientes de proceso' },
+      { ic:'ic-slate', em:'🔄', num:proc, lbl:'En proceso activo' },
+      { ic:'ic-green', em:'✅', num:fin,  lbl:'Finalizadas / Cerradas' },
+      { ic:'ic-red',   em:'🚨', num:crit, lbl:'Críticas (+7 días)' },
+    ].map(k => `
+      <div class="kpi-card">
+        <div class="kpi-icon ${k.ic}">${k.em}</div>
+        <div><div class="kpi-num">${k.num}</div><div class="kpi-lbl">${k.lbl}</div></div>
+      </div>`).join('');
+  }
+
+  const DONUT_COLORS = ['#1e5ca8','#2d74cc','#5b9ee8','#93c5fd','#bfdbfe','#6b7280','#b91c1c'];
+
+  function renderCharts() {
+    const areas = {}; allData.forEach(s => { areas[s.area] = (areas[s.area]||0)+1; }); renderBars('chartArea', areas);
+    const tipos = {}; allData.forEach(s => { tipos[s.tipo] = (tipos[s.tipo]||0)+1; }); renderBars('chartTipo', tipos);
+    const stats = {}; allData.forEach(s => { stats[s.estatus] = (stats[s.estatus]||0)+1; }); renderDonut(stats);
+    renderCompradores();
+  }
+
+  function renderBars(id, obj) {
+    const el = document.getElementById(id); if (!el) return;
+    const entries = Object.entries(obj).sort((a,b)=>b[1]-a[1]);
+    const total = entries.reduce((a,[,v])=>a+v,0)||1;
+    el.innerHTML = entries.length === 0 ? '<p class="empty-chart">Sin datos aún</p>'
+      : entries.map(([k,v]) => `<div class="bar-row"><span class="bar-lbl" title="${k}">${k}</span><div class="bar-track"><div class="bar-fill" style="width:${(v/total*100).toFixed(1)}%"></div></div><span class="bar-val">${v}</span></div>`).join('');
+  }
+
+  function renderDonut(obj) {
+    const svg = document.getElementById('donutSVG'), leg = document.getElementById('donutLegend');
+    if (!svg||!leg) return;
+    const entries = Object.entries(obj), total = entries.reduce((a,[,v])=>a+v,0)||1;
+    let angle = -90, paths = '';
+    entries.forEach(([k,v],i) => {
+      const pct=v/total, sw=pct*360, r=40, cx=50, cy=50, ra=a=>a*Math.PI/180;
+      const x1=cx+r*Math.cos(ra(angle)),y1=cy+r*Math.sin(ra(angle)),x2=cx+r*Math.cos(ra(angle+sw)),y2=cy+r*Math.sin(ra(angle+sw));
+      paths+=`<path d="M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 ${sw>180?1:0},1 ${x2.toFixed(2)},${y2.toFixed(2)} Z" fill="${DONUT_COLORS[i%DONUT_COLORS.length]}"/>`;
+      angle+=sw;
     });
+    paths+=`<circle cx="50" cy="50" r="22" fill="white"/><text x="50" y="54" text-anchor="middle" font-size="11" fill="#0a1628" font-weight="700">${total}</text>`;
+    svg.innerHTML = entries.length===0 ? `<circle cx="50" cy="50" r="40" fill="#f3f4f6"/>` : paths;
+    leg.innerHTML = entries.map(([k,v],i)=>`<div class="legend-item"><div class="leg-dot" style="background:${DONUT_COLORS[i%DONUT_COLORS.length]}"></div><span>${k} (${v})</span></div>`).join('');
   }
 
-  function showFileName(input, nameId) {
-    var el = document.getElementById(nameId);
-    if (input.files && input.files[0]) {
-      el.textContent = '📄 ' + input.files[0].name;
-      el.style.display = 'block';
-    }
+  function renderCompradores() {
+    const el = document.getElementById('chartComprador'); if (!el) return;
+    const comps = {}; allData.forEach(s => { comps[s.comprador]=(comps[s.comprador]||0)+1; });
+    const entries = Object.entries(comps).sort((a,b)=>b[1]-a[1]);
+    if (entries.length===0) { el.innerHTML='<p class="empty-chart">Sin datos aún</p>'; return; }
+    el.innerHTML = entries.map(([name,count])=>{
+      const initials=name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+      return `<div class="comp-row"><div class="comp-avatar">${initials}</div><div class="comp-info"><div class="comp-name">${name}</div><div class="comp-role">Comprador</div></div><div class="comp-count"><span class="cn">${count}</span><span class="cl">solicitudes</span></div></div>`;
+    }).join('');
   }
 
-  // ── Validation ────────────────────────────────────────────
-  function validEmail(e) { return /^[^\s@]+@farmatodo\.com$/i.test(e); }
-
-  function getMinFecha() {
-    var d = new Date();
-    // Normalizar a medianoche local para evitar desfases de zona horaria
-    d.setHours(0, 0, 0, 0);
-    var diasHabiles = 0;
-    while (diasHabiles < 5) {
-      d.setDate(d.getDate() + 1);
-      var dow = d.getDay(); // 0=Dom, 6=Sab
-      if (dow !== 0 && dow !== 6) {
-        diasHabiles++;
-      }
-    }
-    // Formatear como YYYY-MM-DD en hora local (sin usar toISOString que convierte a UTC)
-    var yyyy = d.getFullYear();
-    var mm   = String(d.getMonth() + 1).padStart(2, '0');
-    var dd   = String(d.getDate()).padStart(2, '0');
-    return yyyy + '-' + mm + '-' + dd;
-  }
-
-  function validateFechaRequerida() {
-    var el  = document.getElementById('fechaRequerida');
-    var err = document.getElementById('err-fechaRequerida');
-    var min = getMinFecha();
-    var pass = el.value && el.value >= min;
-    if (pass) {
-      el.classList.remove('error-field');
-      err.style.display = 'none';
-    } else {
-      el.classList.add('error-field');
-      err.style.display = 'block';
-    }
-    return pass;
-  }
-
-  function setMinFechaRequerida() {
-    var el = document.getElementById('fechaRequerida');
-    if (el) el.min = getMinFecha();
-  }
-
-  function validateField(id, errId, checkFn) {
-    var el  = document.getElementById(id);
-    var err = document.getElementById(errId);
-    if (!el || !err) return true;
-    var val = el.value.trim();
-    var pass = checkFn(val);
-    if (pass) {
-      el.classList.remove('error-field');
-      err.style.display = 'none';
-    } else {
-      el.classList.add('error-field');
-      err.style.display = 'block';
-    }
-    return pass;
-  }
-
-  // ── Leer metadata del adjunto (sin base64 para evitar overflow en localStorage) ──
-  function readFileAsBase64(input) {
-    return new Promise(function(resolve) {
-      if (!input || !input.files || !input.files[0]) {
-        resolve(null);
-        return;
-      }
-      var file = input.files[0];
-      resolve({ name: file.name, size: file.size, type: file.type, tag: input._tag });
-    });
-  }
-
-  // ── Submit ────────────────────────────────────────────────
-  function submitForm() {
-    var v1 = validateField('area',        'err-area',        function(v){ return v !== ''; });
-    var v2 = validateField('correo',      'err-correo',      function(v){ return validEmail(v); });
-    var v3 = validateField('nombre',      'err-nombre',      function(v){ return v.length > 1; });
-    var v4 = validateField('tienda',      'err-tienda',      function(v){ return v !== ''; });
-    var v5 = validateField('categoria',   'err-categoria',   function(v){ return v !== ''; });
-    var v6 = validateField('descripcion', 'err-descripcion', function(v){ return v.length > 3; });
-    var v7 = validateField('cantidad',    'err-cantidad',    function(v){ return v !== '' && Number(v) > 0; });
-    var v8 = validateField('unidadMedida','err-unidadMedida',function(v){ return v !== ''; });
-    var v9 = validateFechaRequerida();
-
-    if (!v1 || !v2 || !v3 || !v4 || !v5 || !v6 || !v7 || !v8 || !v9) {
-      var fe = document.querySelector('.error-field');
-      if (fe) fe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  function renderTable(data) {
+    const body = document.getElementById('solicitudesBody');
+    document.getElementById('totalLbl').textContent = `${data.length} solicitudes`;
+    if (data.length === 0) {
+      body.innerHTML = `<tr><td colspan="15"><div class="empty-state"><span class="ei">📭</span><p>No hay solicitudes.<br>Use el <strong>Portal de Solicitudes</strong> para crear la primera.</p></div></td></tr>`;
       return;
     }
+    body.innerHTML = data.map(s => {
+      const ri = allData.indexOf(s);
+      const sc = 'sb-'+(s.estatus||'Pendiente').replace(/ /g,'-');
+      const tc = s.tipo==='Suministros'?'tipo-s':'tipo-b';
+      const driveCell = s.driveLink
+        ? `<a href="${s.driveLink}" target="_blank" style="color:var(--blue-500);font-size:0.75rem;font-weight:600;text-decoration:none;">🔗 Ver</a>`
+        : `<span style="color:var(--gray-300);font-size:0.72rem;">—</span>`;
+      return `
+        <tr>
+          <td>
+            <span class="corr-cell">${s.correlativo}</span>
+          </td>
+          <td style="font-size:0.76rem;white-space:nowrap;color:var(--gray-500);">${s.fecha || (s.fechaISO ? new Date(s.fechaISO).toLocaleDateString('es-AR') : '—')}</td>
+          <td style="font-size:0.76rem;white-space:nowrap;color:var(--gray-500);">${s.fechaRequerida ? new Date(s.fechaRequerida + 'T00:00:00').toLocaleDateString('es-AR') : '—'}</td>
+          <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${s.nombre}">${s.nombre}</td>
+          <td>${s.area}</td>
+          <td style="font-size:0.76rem;">${s.compania||UNIDAD_COMPANIA[s.tienda]||'—'}</td>
+          <td style="font-size:0.76rem;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.tienda||'—'}</td>
+          <td><span class="${tc}">${s.tipo}</span></td>
+          <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.categoria}</td>
+          <td>
+            ${s.comprador||'—'}
+            <button onclick="openEditComp(${ri})" title="Editar comprador" style="background:none;border:none;cursor:pointer;font-size:0.75rem;color:var(--blue-400);padding:0 4px;">✏️</button>
+          </td>
+          <td><span class="sb ${sc}">${s.estatus}</span></td>
+          <td>${driveCell}</td>
+          <td>
+            <select class="st-sel" id="sel-${ri}">
+              ${['Pendiente','En licitación','En producción','En proceso de entrega','Finalizado','Cerrado'].map(o=>`<option ${s.estatus===o?'selected':''}>${o}</option>`).join('')}
+            </select>
+            <button class="btn-save" onclick="updateStatus(${ri})">Guardar</button>
+          </td>
+          <td><button class="btn-view" onclick="viewDetail(${ri})">Ver</button></td>
+          <td>${(s.adjuntos && s.adjuntos.length > 0)
+            ? s.adjuntos.map(a=>`<a href="${a.data}" download="${a.name}" title="${a.tag==='distribucion'?'Distribución':'Anexo'}: ${a.name}" style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;background:${a.tag==='distribucion'?'#eff6ff':'#f5f3ff'};color:${a.tag==='distribucion'?'#1e5ca8':'#6d28d9'};border-radius:7px;text-decoration:none;font-size:0.7rem;font-weight:600;border:1px solid ${a.tag==='distribucion'?'#bfdbfe':'#ddd6fe'};margin-bottom:2px;white-space:nowrap;">${a.tag==='distribucion'?'📊':'📎'} ${a.name.length>14?a.name.slice(0,12)+'…':a.name}</a>`).join('<br>')
+            : '<span style="color:var(--gray-300);font-size:0.72rem;">—</span>'
+          }</td>
+        </tr>`;
+    }).join('');
+    // Populate Compañía filter dynamically from current allData
+    const fCompania = document.getElementById('fCompania');
+    if (fCompania) {
+      const currentVal = fCompania.value;
+      const companias = [...new Set(allData.map(s => s.compania || UNIDAD_COMPANIA[s.tienda] || '—').filter(c => c && c !== '—'))].sort();
+      fCompania.innerHTML = '<option value="">Compañía: Todas</option>' + companias.map(c => `<option ${currentVal===c?'selected':''}>${c}</option>`).join('');
+    }
+  }
 
-    var area = document.getElementById('area').value;
-
-    var fDist = document.getElementById('fileDistribucion');
-    if (fDist) fDist._tag = 'distribucion';
-    var fAnex = document.getElementById('fileAnexo');
-    if (fAnex) fAnex._tag = 'anexo';
-
-    Promise.all([readFileAsBase64(fDist), readFileAsBase64(fAnex)]).then(function(results) {
-      var adjuntos = results.filter(function(r){ return r !== null; });
-
-      var solicitud = {
-        correlativo: currentCorrelativo,
-        tipo:        tipoRequerimiento === 'suministros' ? 'Suministros' : 'Bienes y Servicios',
-        area:        area,
-        tienda:      document.getElementById('tienda').value || 'N/A',
-        correo:      document.getElementById('correo').value,
-        nombre:      document.getElementById('nombre').value,
-        categoria:   document.getElementById('categoria').value,
-        descripcion: document.getElementById('descripcion').value,
-        cantidad:    document.getElementById('cantidad').value,
-        unidadMedida: document.getElementById('unidadMedida').value,
-        fechaRequerida: document.getElementById('fechaRequerida').value,
-        driveLink:   document.getElementById('driveLink').value || '',
-        fecha:       new Date().toLocaleDateString('es-VE',{day:'2-digit',month:'2-digit',year:'numeric'}),
-        fechaISO:    new Date().toISOString(),
-        estatus:     'Pendiente',
-        comprador:   getComprador(area),
-        antiguedad:  0,
-        adjuntos:    adjuntos
-      };
-
-      var db = JSON.parse(localStorage.getItem('solicitudesDB') || '[]');
-      db.push(solicitud);
-      localStorage.setItem('solicitudesDB', JSON.stringify(db));
-
-      window._lastSolicitud = solicitud;
-      document.getElementById('successCorrelativo').textContent = currentCorrelativo;
-      swap('panelStep2','panelStep3');
-      setStep(3);
-      document.getElementById('progressBar').style.width = '100%';
-      window.scrollTo(0,0);
-      setTimeout(function(){ sendEmailSimulation(solicitud); }, 800);
-
-    }).catch(function(err) {
-      console.error('Error:', err);
-      alert('Ocurrió un error inesperado. Por favor intente de nuevo.');
+  function filterTable() {
+    const q  = document.getElementById('searchInp').value.toLowerCase();
+    const ft = document.getElementById('fTipo').value;
+    const fe = document.getElementById('fEstatus').value;
+    const fa = document.getElementById('fArea').value;
+    const fc = document.getElementById('fComprador').value;
+    const fca = document.getElementById('fCompania').value;
+    const fd = document.getElementById('fFechaDesde').value;
+    const fh = document.getElementById('fFechaHasta').value;
+    const filtered = allData.filter(s => {
+      let fechaOk = true;
+      if (fd || fh) {
+        const parts = (s.fecha||'').split('/');
+        const sDate = parts.length === 3 ? new Date(`${parts[2]}-${parts[1]}-${parts[0]}`) : new Date(s.fechaISO);
+        if (fd && sDate < new Date(fd)) fechaOk = false;
+        if (fh && sDate > new Date(fh)) fechaOk = false;
+      }
+      const compania = s.compania || UNIDAD_COMPANIA[s.tienda] || '—';
+      return (!q || JSON.stringify(s).toLowerCase().includes(q))
+          && (!ft || s.tipo === ft) && (!fe || s.estatus === fe)
+          && (!fa || s.area === fa) && (!fc || s.comprador === fc)
+          && (!fca || compania === fca) && fechaOk;
     });
+    renderTable(filtered);
   }
 
-  // ── Email ─────────────────────────────────────────────────
-  function sendEmailSimulation(s) {
-    if (!s) return;
-    var asunto = encodeURIComponent('Confirmación de requerimiento - Solicitud N° ' + s.correlativo);
-    var cuerpo = encodeURIComponent(
-      'Estimado/a ' + s.nombre + ',\n\n' +
-      'Su solicitud ha sido registrada exitosamente en el Portal de Compras Estratégicas.\n\n' +
-      '=== RESUMEN DE SU REQUERIMIENTO ===\n' +
-      'N° de Solicitud   : ' + s.correlativo + '\n' +
-      'Tipo              : ' + s.tipo + '\n' +
-      'Fecha             : ' + s.fecha + '\n' +
-      'Área              : ' + s.area + '\n' +
-      'Unidad            : ' + s.tienda + '\n' +
-      'Categoría         : ' + s.categoria + '\n' +
-      'Cantidad          : ' + s.cantidad + ' ' + (s.unidadMedida || '') + '\n' +
-      'Fecha requerida   : ' + s.fechaRequerida + '\n' +
-      'Descripción       : ' + s.descripcion + '\n' +
-      (s.driveLink ? 'Link Drive        : ' + s.driveLink + '\n' : '') +
-      'Comprador asignado: ' + s.comprador + '\n' +
-      'Estatus actual    : ' + s.estatus + '\n\n' +
-      'El equipo de Compras Estratégicas se pondrá en contacto con usted.\n\n' +
-      'Saludos,\nEquipo de Compras Estratégicas - Farmatodo'
-    );
-    window.location.href = 'mailto:genesis.avendano@farmatodo.com,' + s.correo + '?subject=' + asunto + '&body=' + cuerpo;
+  // CHANGE 1 & 2: updateStatus now sends survey link in email for Finalizado,
+  // and does NOT open survey modal. Also does NOT show obs-banner in table.
+  function updateStatus(idx) {
+    const selEl = document.getElementById('sel-'+idx); if (!selEl) return;
+    const newStatus = selEl.value;
+    const s = allData[idx]; if (!s) return;
+    s.estatus = newStatus;
+    localStorage.setItem('solicitudesDB', JSON.stringify(allData));
+    renderAll();
+    showToast('Estatus actualizado: ' + newStatus);
+    setTimeout(() => sendStatusEmail(s, newStatus), 600);
   }
 
-  // ── Reset ─────────────────────────────────────────────────
-  function resetForm() {
-    ['area','tienda','correo','nombre','categoria','descripcion','cantidad','unidadMedida','fechaRequerida','driveLink'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = '';
-      el.classList.remove('error-field');
-    });
-    document.querySelectorAll('.error-msg').forEach(function(e){ e.style.display='none'; });
-    document.querySelectorAll('input[name="tipoReq"]').forEach(function(r){ r.checked=false; });
-    document.querySelectorAll('.file-name').forEach(function(n){ n.style.display='none'; });
-    swap('panelStep3','panelStep1');
-    setStep(1);
-    document.getElementById('progressBar').style.width = '33%';
-    window.scrollTo(0,0);
+  // CHANGE 1 & 2: Email includes survey link when Finalizado, and includes
+  // 3-day observation notice only in email (not in dashboard).
+  function sendStatusEmail(s, ns) {
+    const sub = encodeURIComponent(`Actualización de estatus - Solicitud N° ${s.correlativo}`);
+
+    // CHANGE 2: obs message goes ONLY in email, not displayed in dashboard
+    const obsMsg = ['Finalizado','Cerrado'].includes(ns)
+      ? '\n⚠️ Cuenta con 3 días para realizar cualquier observación a partir de la fecha indicada.\n'
+      : '';
+
+    // CHANGE 1: survey link included in email when status = Finalizado
+    const surveyLink = ns === 'Finalizado'
+      ? `\n🌟 Encuesta de satisfacción:\nPor favor complete la siguiente encuesta para ayudarnos a mejorar:\nhttps://forms.gle/encuesta-compras-estrategicas\n`
+      : '';
+
+    const bod = encodeURIComponent(
+`Estimado/a ${s.nombre},
+
+El estatus de su solicitud ha sido actualizado.
+
+N° Solicitud    : ${s.correlativo}
+Tipo            : ${s.tipo}
+Área            : ${s.area}
+Comprador       : ${s.comprador}
+Nuevo estatus   : ${ns}
+Fecha           : ${new Date().toLocaleDateString('es-AR')}
+${obsMsg}${surveyLink}
+Saludos,
+Compras Estratégicas — Farmatodo`);
+    window.location.href = `mailto:comprasdeservicios@farmatodo.com,${s.correo}?subject=${sub}&body=${bod}`;
   }
+
+  // CHANGE 3: Delete both Finalizados AND Cancelados
+  function promptDeleteFinalizadosCancelados() {
+    const key = prompt('Ingrese la clave para borrar los registros con estatus "Finalizado" o "Cerrado":');
+    if (key === null) return;
+    if (key !== '1234') { alert('Clave incorrecta.'); return; }
+    const antes = allData.length;
+    allData = allData.filter(s => !['Finalizado','Cerrado'].includes(s.estatus));
+    localStorage.setItem('solicitudesDB', JSON.stringify(allData));
+    renderAll();
+    showToast(`${antes - allData.length} registro(s) eliminados.`);
+  }
+
+  // CHANGE 4: exportExcel now generates proper .xlsx via a proper formatted export
+  // (uses SheetJS for real xlsx with styled headers matching the provided format)
+  function exportExcel() {
+    const headers = ['N° Solicitud','Fecha','Solicitante','Correo','Área','Compañía','Unidad','Tipo','Categoría','Cantidad','Unidad Medida','Descripción','Comprador','Estatus','Link Drive'];
+    const rows = allData.map(s => [
+      s.correlativo, s.fecha, s.nombre, s.correo, s.area,
+      s.compania||UNIDAD_COMPANIA[s.tienda]||'—', s.tienda||'—',
+      s.tipo, s.categoria, s.cantidad, s.unidadMedida||'—', s.descripcion,
+      s.comprador, s.estatus, s.driveLink||''
+    ]);
+
+    // Use SheetJS (xlsx) for proper Excel output matching the format template
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    script.onload = function() {
+      const wb = XLSX.utils.book_new();
+      const wsData = [headers, ...rows];
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+      // Column widths (approximate, matching provided template style)
+      const colWidths = [
+        {wch:20},{wch:12},{wch:22},{wch:28},{wch:18},{wch:12},{wch:18},
+        {wch:14},{wch:20},{wch:10},{wch:14},{wch:30},{wch:20},{wch:20},{wch:30}
+      ];
+      ws['!cols'] = colWidths;
+
+      // Apply header style: bold, gray text (#6B7280), centered, thin borders
+      const headerRange = XLSX.utils.decode_range(ws['!ref']);
+      for (let C = headerRange.s.c; C <= headerRange.e.c; C++) {
+        const cellAddr = XLSX.utils.encode_cell({ r: 0, c: C });
+        if (!ws[cellAddr]) continue;
+        ws[cellAddr].s = {
+          font: { name: 'Arial', bold: true, color: { rgb: '6B7280' }, sz: 11 },
+          alignment: { horizontal: 'center', vertical: 'center' },
+          border: {
+            top:    { style: 'thin', color: { rgb: 'D1D5DB' } },
+            bottom: { style: 'thin', color: { rgb: 'D1D5DB' } },
+            left:   { style: 'thin', color: { rgb: 'D1D5DB' } },
+            right:  { style: 'thin', color: { rgb: 'D1D5DB' } }
+          }
+        };
+      }
+
+      // Apply data rows style: Arial, centered, thin borders
+      for (let R = 1; R <= headerRange.e.r; R++) {
+        for (let C = headerRange.s.c; C <= headerRange.e.c; C++) {
+          const cellAddr = XLSX.utils.encode_cell({ r: R, c: C });
+          if (!ws[cellAddr]) ws[cellAddr] = { t: 's', v: '' };
+          ws[cellAddr].s = {
+            font: { name: 'Arial', sz: 10 },
+            alignment: { horizontal: 'center', vertical: 'center' },
+            border: {
+              top:    { style: 'thin', color: { rgb: 'D1D5DB' } },
+              bottom: { style: 'thin', color: { rgb: 'D1D5DB' } },
+              left:   { style: 'thin', color: { rgb: 'D1D5DB' } },
+              right:  { style: 'thin', color: { rgb: 'D1D5DB' } }
+            }
+          };
+        }
+      }
+
+      XLSX.utils.book_append_sheet(wb, ws, 'Solicitudes');
+      XLSX.writeFile(wb, `solicitudes_${new Date().toISOString().slice(0,10)}.xlsx`, { bookSST: false, type: 'binary', cellStyles: true });
+    };
+    document.head.appendChild(script);
+  }
+
+  function viewDetail(idx) {
+    const s = allData[idx]; if (!s) return;
+    const tc = s.tipo==='Suministros'?'tipo-s':'tipo-b';
+    const sc = 'sb-'+s.estatus.replace(/ /g,'-');
+    // CHANGE 2: Removed 3-day observation banner from modal — only sent by email
+    document.getElementById('modalBody').innerHTML = `
+      <div class="dr"><span class="dr-lbl">N° Solicitud</span><span class="dr-val"><strong style="font-family:monospace;color:#1e5ca8;font-size:1rem">${s.correlativo}</strong></span></div>
+      <div class="dr"><span class="dr-lbl">Tipo</span><span class="dr-val"><span class="${tc}">${s.tipo}</span></span></div>
+      <div class="dr"><span class="dr-lbl">Estatus</span><span class="dr-val"><span class="sb ${sc}">${s.estatus}</span></span></div>
+      <div class="dr-div"></div>
+      <div class="dr"><span class="dr-lbl">Solicitante</span><span class="dr-val">${s.nombre}</span></div>
+      <div class="dr"><span class="dr-lbl">Correo</span><span class="dr-val">${s.correo}</span></div>
+      <div class="dr"><span class="dr-lbl">Área</span><span class="dr-val">${s.area}</span></div>
+      <div class="dr"><span class="dr-lbl">Unidad</span><span class="dr-val">${s.tienda||'—'}</span></div>
+      <div class="dr"><span class="dr-lbl">Compañía</span><span class="dr-val">${s.compania||UNIDAD_COMPANIA[s.tienda]||'—'}</span></div>
+      <div class="dr"><span class="dr-lbl">Comprador</span><span class="dr-val"><strong>${s.comprador}</strong></span></div>
+      <div class="dr-div"></div>
+      <div class="dr"><span class="dr-lbl">Categoría</span><span class="dr-val">${s.categoria}</span></div>
+      <div class="dr"><span class="dr-lbl">Cantidad</span><span class="dr-val">${s.cantidad} ${s.unidadMedida||''}</span></div>
+      <div class="dr"><span class="dr-lbl">Descripción</span><span class="dr-val">${s.descripcion}</span></div>
+      ${s.driveLink ? `<div class="dr"><span class="dr-lbl">Link Drive</span><span class="dr-val"><a href="${s.driveLink}" target="_blank" style="color:var(--blue-500);">🔗 Ver archivo</a></span></div>` : ''}
+      <div class="dr-div"></div>
+      <div class="dr"><span class="dr-lbl">Fecha creación</span><span class="dr-val">${s.fecha}</span></div>
+      <div class="dr"><span class="dr-lbl">Antigüedad</span><span class="dr-val">${s.antiguedad} día(s)</span></div>
+      ${(s.adjuntos && s.adjuntos.length > 0) ? ('<div class="dr-div"></div><div class="dr"><span class="dr-lbl">Documentos adjuntos</span><span class="dr-val">'+s.adjuntos.map(function(a){return '<div style="margin-bottom:6px"><a href="'+a.data+'" download="'+a.name+'" style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:#eff6ff;color:#1e5ca8;border-radius:7px;text-decoration:none;font-size:0.78rem;font-weight:600;border:1px solid #bfdbfe">[adjunto] '+a.name+'</a></div>';}).join('')+'</span></div>') : ''}`;
+    document.getElementById('modalBg').classList.add('open');
+  }
+
+  function closeModalBg(e) { if (e.target===document.getElementById('modalBg')) closeModal(); }
+  function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+  // ── CSAT Page ─────────────────────────────────────────────
+  function renderCsat() {
+    const csatDB = JSON.parse(localStorage.getItem('csatDB') || '[]');
+    document.getElementById('csatTotalLbl').textContent = `${csatDB.length} respuestas`;
+    const avg = key => csatDB.length ? (csatDB.reduce((a,r)=>a+Number(r[key]),0)/csatDB.length).toFixed(1) : '—';
+    const ac = avg('calidad'), at = avg('tiempo'), aa = avg('atencion');
+    document.getElementById('csatKpis').innerHTML = [
+      { lbl:'Calidad', val:ac }, { lbl:'Tiempo de respuesta', val:at }, { lbl:'Atención', val:aa }
+    ].map(k => `
+      <div class="csat-card">
+        <div class="csat-score">${k.val}</div>
+        <div class="csat-lbl">${k.lbl}</div>
+        <div class="csat-bar-wrap"><div class="csat-bar-fill" style="width:${k.val!=='—'?(k.val/5*100).toFixed(0):0}%"></div></div>
+        <div style="font-size:0.68rem;color:var(--gray-400);">sobre 5.0</div>
+      </div>`).join('');
+    if (csatDB.length === 0) {
+      document.getElementById('csatBody').innerHTML = `<tr><td colspan="7"><div class="empty-state"><span class="ei">⭐</span><p>Sin respuestas aún. Se registrarán al completar las encuestas enviadas por correo.</p></div></td></tr>`;
+      return;
+    }
+    document.getElementById('csatBody').innerHTML = [...csatDB].reverse().map(r => `
+      <tr>
+        <td><span class="corr-cell">${r.correlativo}</span></td>
+        <td>${r.nombre}</td>
+        <td>${'⭐'.repeat(r.calidad)} <span style="font-size:0.72rem;color:var(--gray-400);">(${r.calidad})</span></td>
+        <td>${'⭐'.repeat(r.tiempo)} <span style="font-size:0.72rem;color:var(--gray-400);">(${r.tiempo})</span></td>
+        <td>${'⭐'.repeat(r.atencion)} <span style="font-size:0.72rem;color:var(--gray-400);">(${r.atencion})</span></td>
+        <td><strong>${r.promedio}</strong>/5</td>
+        <td>${r.fecha}</td>
+      </tr>`).join('');
+  }
+
+  // ── Editar Comprador ──────────────────────────────────────
+  function openEditComp(idx) {
+    editCompIdx = idx;
+    document.getElementById('editCompKey').value = '';
+    document.getElementById('editCompErr').style.display = 'none';
+    const s = allData[idx];
+    document.getElementById('editCompSelect').value = s.comprador || 'Belen Katzbauer';
+    document.getElementById('editCompModalBg').classList.add('open');
+  }
+
+  function closeEditComp() { document.getElementById('editCompModalBg').classList.remove('open'); }
+
+  function saveEditComp() {
+    const key = document.getElementById('editCompKey').value;
+    if (key !== '1234') { document.getElementById('editCompErr').style.display = 'block'; return; }
+    allData[editCompIdx].comprador = document.getElementById('editCompSelect').value;
+    localStorage.setItem('solicitudesDB', JSON.stringify(allData));
+    closeEditComp();
+    renderAll();
+    showToast('Comprador actualizado correctamente.');
+  }
+
+  // ── Toast ─────────────────────────────────────────────────
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+  }
+
+  // ── Modal Documentos Adjuntos ─────────────────────────────
+  function openDocsModal() {
+    const body = document.getElementById('docModalBody');
+    const conAdj = allData.filter(s => s.adjuntos && s.adjuntos.length > 0);
+    if (conAdj.length === 0) {
+      body.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--gray-400);font-size:0.85rem;"><div style="font-size:2rem;margin-bottom:10px;">📂</div><p>No hay documentos adjuntos registrados.</p></div>`;
+    } else {
+      body.innerHTML = conAdj.map(s => {
+        const dist = s.adjuntos.filter(a => a.tag==='distribucion');
+        const anex = s.adjuntos.filter(a => a.tag==='anexo'||!a.tag);
+        const renderFiles = (files, label, icon) => files.length===0 ? '' : `
+          <div style="margin-bottom:8px;">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-400);margin-bottom:5px;">${icon} ${label}</div>
+            ${files.map(f=>`<a href="${f.data}" download="${f.name}" style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;background:var(--blue-50);color:var(--blue-600);border-radius:8px;text-decoration:none;font-size:0.78rem;font-weight:600;border:1px solid var(--blue-200);margin-right:6px;margin-bottom:4px;">⬇ ${f.name}</a>`).join('')}
+          </div>`;
+        return `<div style="border:1px solid var(--gray-200);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);">
+            <span style="font-family:'Courier New',monospace;font-weight:700;font-size:0.8rem;color:var(--blue-500);">${s.correlativo}</span>
+            <span style="font-size:0.78rem;color:var(--gray-600);">${s.nombre}</span>
+            <span style="font-size:0.72rem;color:var(--gray-400);">· ${s.area} · ${s.fecha}</span>
+          </div>
+          ${renderFiles(dist,'Distribución por tienda','📊')}${renderFiles(anex,'Anexo','📎')}
+        </div>`;
+      }).join('');
+    }
+    const m = document.getElementById('docModalBg');
+    m.style.display='flex';
+    setTimeout(()=>{m.style.opacity='1';m.style.pointerEvents='all';},10);
+  }
+
+  function closeDocModal() {
+    const m = document.getElementById('docModalBg');
+    m.style.opacity='0'; m.style.pointerEvents='none';
+    setTimeout(()=>{m.style.display='none';},300);
+  }
+  function closeDocModalBg(e) { if (e.target===document.getElementById('docModalBg')) closeDocModal(); }
+
+  // ── Init ──────────────────────────────────────────────────
+  loadData();
+  renderAll();
 </script>
 </body>
 </html>
